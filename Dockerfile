@@ -115,6 +115,11 @@ RUN --mount=type=secret,id=mac_ca,required=false \
         nextflow -version; \
     fi
 
+RUN apt-get update \
+    && apt-get install --yes --no-install-recommends python3 \
+    && rm -rf /var/lib/apt/lists/* \
+    && python3 --version
+
 WORKDIR /opt/chr22q
 
 COPY \
