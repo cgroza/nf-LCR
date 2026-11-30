@@ -64,6 +64,10 @@ process QUERY_CHR22Q_INTERVALS {
     tag { family }
 
     publishDir "${params.outdir}/chr22q_intervals", mode: 'copy', overwrite: true,
+        pattern: 'chr22q_intervals.txt',
+        saveAs: { filename -> "${family}/${filename}" }
+    publishDir "${params.outdir}/alignments", mode: 'copy', overwrite: true,
+        pattern: 'alignments.paf.impg',
         saveAs: { filename -> "${family}/${filename}" }
 
     input:
@@ -71,6 +75,7 @@ process QUERY_CHR22Q_INTERVALS {
 
     output:
     tuple val(family), path('chr22q_intervals.txt'), emit: intervals
+    tuple val(family), path('alignments.paf.impg'), emit: impg_index
 
     script:
     """
@@ -156,7 +161,7 @@ workflow {
     family_fastas = BUILD_FAMILY_FASTA(family_assemblies, chm13_fasta)
     family_alignments = WFMASH_FAMILY_ALIGNMENT(family_fastas)
     family_intervals = QUERY_CHR22Q_INTERVALS(family_alignments.paf)
-    chr22q_inputs = family_fastas.join(family_intervals)
+    chr22q_inputs = family_fastas.join(family_intervals.intervals)
     chr22q_fastas = EXTRACT_CHR22Q_FASTA(chr22q_inputs)
 
     hor_consensuses = Channel.value(file(params.hor_consensuses, checkIfExists: true))

@@ -59,6 +59,7 @@ Results are published into:
 
 - `results/family_fastas/FAMILY/family.fa`
 - `results/alignments/FAMILY/alignments.paf`
+- `results/alignments/FAMILY/alignments.paf.impg`
 - `results/alignments/FAMILY/scaffolds.paf`
 - `results/chr22q_intervals/FAMILY/chr22q_intervals.txt`
 - `results/chr22q_fastas/FAMILY/chr22q.fa`
