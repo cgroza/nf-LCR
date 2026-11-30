@@ -32,7 +32,7 @@ identifies chr22q intervals:
    using the supplied HOR consensus FASTA and CHM13 GFF.
 
 The default Nextflow configuration runs every process in
-`cgroza/nf-chr22q:wfmash-0.24.2-py3` using Docker. Docker must be available on the SLURM
+`cgroza/nf-chr22q:wfmash-0.24.2` using Docker. Docker must be available on the SLURM
 compute nodes; the image must be pullable there before jobs start.
 
 The sample-sheet `ASSEMBLY` values are paths to individual FASTA files. They
@@ -86,7 +86,7 @@ the CHM13 GFF at runtime.
 
 ```bash
 ./build.sh
-docker run --rm -v "$PWD:/work" cgroza/nf-chr22q:wfmash-0.24.2-py3 \
+docker run --rm -v "$PWD:/work" cgroza/nf-chr22q:wfmash-0.24.2 \
   nextflow run /opt/chr22q/main.nf \
   --samplesheet /work/families.csv \
   --chm13_fasta /work/CHM13.fa \
@@ -101,8 +101,8 @@ enabled; the certificate bundle is removed after the build and is not copied
 into the final image. Pass an alternate image tag as its sole argument:
 
 ```bash
-./build.sh cgroza/nf-chr22q:wfmash-0.24.2-py3
+./build.sh cgroza/nf-chr22q:wfmash-0.24.2
 ```
 
 For SLURM execution, run Nextflow on the cluster host and ensure the compute
-nodes can access Docker and pull `cgroza/nf-chr22q:wfmash-0.24.2-py3`.
+nodes can access Docker and pull `cgroza/nf-chr22q:wfmash-0.24.2`.
